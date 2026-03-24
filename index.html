@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oranda Matcha — Lokaal geteeld, puur van oorsprong</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #1e3a1a;
+    --mid: #2d5a22;
+    --matcha: #4a7c2f;
+    --light: #c8ddb0;
+    --pale: #eaf3de;
+    --cream: #f5f2ea;
+    --ink: #1a1a15;
+    --muted: #6b6b60;
+    --border: #d4cfc0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--deep);
+    cursor: pointer;
+    text-transform: lowercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover { color: var(--deep); }
+
+  /* ---- PAGES ---- */
+  .page { display: none; animation: fadeIn .4s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--pale);
+    padding: 100px 48px 80px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 0.5px;
+    background: var(--matcha);
+    margin: 20px 0 28px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  /* ---- BUTTONS ---- */
+  .btn {
+    display: inline-block;
+    padding: 14px 40px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s;
+    border: 0.5px solid var(--deep);
+    color: var(--deep);
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .btn:hover { background: var(--deep); color: var(--pale); }
+
+  .btn-solid {
+    background: var(--deep);
+    color: var(--pale);
+  }
+
+  .btn-solid:hover { background: var(--mid); }
+
+  .btn + .btn { margin-left: 16px; }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 72px 48px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: block;
+  }
+
+  section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--deep);
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  /* ---- GRID ---- */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--cream);
+    padding: 36px 28px;
+  }
+
+  .card-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--deep);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  /* ---- SHOP CARDS ---- */
+  .shop-card {
+    background: var(--cream);
+    padding: 40px 32px;
+    border: 0.5px solid var(--border);
+    transition: border-color .2s;
+  }
+
+  .shop-card:hover { border-color: var(--mid); }
+
+  .shop-card.featured { border-color: var(--deep); }
+
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--deep);
+    letter-spacing: 1px;
+    margin: 20px 0 6px;
+  }
+
+  .price-sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* ---- IMPACT ---- */
+  .impact-bar-wrap {
+    margin-bottom: 24px;
+  }
+
+  .impact-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .impact-bar {
+    height: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .impact-fill {
+    height: 100%;
+    background: var(--matcha);
+    transition: width .8s ease;
+  }
+
+  .calc-box {
+    background: var(--pale);
+    border: 0.5px solid var(--light);
+    padding: 32px;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .calc-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1;
+  }
+
+  .calc-unit {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-top: 8px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    margin: 12px 0;
+    accent-color: var(--matcha);
+    cursor: pointer;
+  }
+
+  /* ---- STATS DARK ---- */
+  .stats-dark {
+    background: var(--deep);
+    padding: 64px 48px;
+    border-bottom: 0.5px solid var(--mid);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--mid);
+  }
+
+  .stat-item {
+    background: var(--deep);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--pale);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-top: 12px;
+    display: block;
+  }
+
+  /* ---- STORY ---- */
+  .story-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.6;
+    border-left: 1px solid var(--matcha);
+    padding-left: 32px;
+    margin: 40px 0;
+    max-width: 600px;
+  }
+
+  .story-body {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 20px;
+  }
+
+  /* ---- WORKSHOPS ---- */
+  .workshop-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 0.5px solid var(--border);
+    gap: 20px;
+  }
+
+  .workshop-row:last-child { border: none; }
+
+  .workshop-date {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 6px;
+  }
+
+  .workshop-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  .workshop-spots {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 40px 48px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  footer span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 60px 20px 48px; }
+    section { padding: 48px 20px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stats-dark { padding: 40px 20px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .btn + .btn { margin-left: 0; margin-top: 12px; display: block; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">oranda matcha</span>
+  <ul class="nav-links">
+    <a onclick="showPage('story')">ons verhaal</a>
+    <a onclick="showPage('shop')">webshop</a>
+    <a onclick="showPage('impact')">impact</a>
+    <a onclick="showPage('workshops')">workshops</a>
+  </ul>
+</nav>
+
+<!-- ======= HOME ======= -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <span class="hero-label">lokaal geteeld · puur van oorsprong</span>
+    <h1>matcha.<br>van hier.</h1>
+    <div class="hero-rule"></div>
+    <p>De eerste lokaal geteelde matcha van Nederland. Geen import, geen overbodige transportkilometers — puur uit een Nederlandse kas.</p>
+    <a class="btn btn-solid" onclick="showPage('shop')">bestel nu</a>
+    <a class="btn" onclick="showPage('story')">ons verhaal</a>
+  </div>
+
+  <section style="background:#fff">
+    <span class="section-label">waarom oranda matcha</span>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-label">lokaal</span>
+        <h3>geteeld in Nederland</h3>
+        <p>Geen 9.000 kilometer transport vanuit Japan. Onze matcha groeit in een ecologische kas, dichtbij jou.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">puur</span>
+        <h3>zonder pesticiden</h3>
+        <p>Biologische meststoffen, koffiedik als potgrond, en volledige transparantie van zaad tot poeder.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">bewust</span>
+        <h3>impact met elke bestelling</h3>
+        <p>Onze medewerkers hebben een arbeidsbeperking. Elke aankoop draagt bij aan eerlijk werk en minder CO₂.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--pale)">
+    <span class="section-label">jouw impact, direct inzichtelijk</span>
+    <div class="grid-2">
+      <div>
+        <h2>hoeveel bespaar<br>jij per jaar?</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:24px">Verschuif de slider en zie hoeveel CO₂ jij bespaart ten opzichte van matcha uit Japan.</p>
+        <label style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)">zakjes per jaar: <strong id="home-slider-val" style="color:var(--deep)">4</strong></label>
+        <input type="range" min="1" max="24" value="4" id="home-slider" oninput="calcHome(this.value)">
+        <div class="calc-box">
+          <div class="calc-big" id="home-co2">36</div>
+          <div class="calc-unit">gram co₂ bespaard</div>
+          <div style="margin-top:20px;font-size:11px;color:var(--muted);letter-spacing:1px">
+            dat staat gelijk aan <strong id="home-km" style="color:var(--deep)">9.000</strong> km transport vermeden
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:8px">
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>co₂ besparing</span><span>83%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:83%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>pesticidenvrij</span><span>100%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:100%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>circulaire verpakking</span><span>100%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:100%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>waterbesparing</span><span>50%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:50%"></div></div>
+        </div>
+        <div style="margin-top:32px">
+          <a class="btn" onclick="showPage('impact')">bekijk volledige impact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-dark">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">9.000</div>
+        <span class="stat-label">km minder transport per bestelling</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <span class="stat-label">gram plastic verpakking</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">SDG 8</div>
+        <span class="stat-label">eerlijk werk & economische groei</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= STORY ======= -->
+<div id="page-story" class="page">
+
+  <div class="hero">
+    <span class="hero-label">ons verhaal</span>
+    <h1>waarom telen<br>we dit niet<br>gewoon zelf?</h1>
+  </div>
+
+  <section>
+    <div class="story-quote">
+      "Matcha is overal. Maar bijna niemand weet waar het vandaan komt — en wat het kost om het vanuit Japan naar Nederland te verschepen."
+    </div>
+    <p class="story-body">
+      Oranda Matcha begon met een simpele vraag. Duizenden transportkilometers, een grote CO₂-uitstoot en afhankelijkheid van buitenlandse productieketens — terwijl Nederland uitstekende kassen heeft.
+    </p>
+    <p class="story-body">
+      Oranda betekent 'Nederlands' in het Japans. We brengen matcha terug naar zijn essentie: puur, lokaal en transparant. Geteeld door mensen met een arbeidsbeperking die elke dag met trots werken in onze ecologische kas.
+    </p>
+    <p class="story-body">
+      Van zaad tot poeder, alles in eigen handen. Transparant van begin tot eind. Dat is Oranda Matcha.
+    </p>
+    <div style="margin-top:40px">
+      <a class="btn btn-solid" onclick="showPage('shop')">bestel nu</a>
+      <a class="btn" onclick="showPage('impact')">bekijk onze impact</a>
+    </div>
+  </section>
+
+  <section style="background:var(--pale)">
+    <span class="section-label">onze waarden</span>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-label">planet</span>
+        <h3>ecologisch</h3>
+        <p>Geen pesticide gebruik, circulaire verpakkingen, en lokale productie die importstromen vervangt.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">people</span>
+        <h3>inclusief</h3>
+        <p>Werkplekken voor mensen met een arbeidsbeperking, via samenwerking met UWV en re-integratiebureaus.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">profit</span>
+        <h3>financieel gezond</h3>
+        <p>Een duurzaam businessmodel dat op de lange termijn winstgevend is en impact en winst combineert.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======= SHOP ======= -->
+<div id="page-shop" class="page">
+
+  <div class="hero">
+    <span class="hero-label">webshop</span>
+    <h1>puur. lokaal.<br>van hier.</h1>
+    <div class="hero-rule"></div>
+    <p>Bestel jouw Oranda Matcha direct van de kas. Gratis verzending vanaf €45 via elektrische bezorging.</p>
+  </div>
+
+  <section>
+    <span class="section-label">ons aanbod</span>
+    <div class="grid-3">
+      <div class="shop-card">
+        <span class="card-label">starter</span>
+        <h3>kennismaking</h3>
+        <div class="price">€24,95</div>
+        <div class="price-sub">30 gram · ceremonieel</div>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:24px">Perfect voor de eerste kennismaking met lokaal geteelde matcha. Vol van smaak, puur van oorsprong.</p>
+        <a class="btn" href="#">toevoegen aan winkelwagen</a>
+      </div>
+      <div class="shop-card featured">
+        <span class="card-label" style="color:var(--deep)">meest populair</span>
+        <h3>duo</h3>
+        <div class="price">€44,95</div>
+        <div class="price-sub">2 × 30 gram · ceremonieel</div>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:24px">Onze bestseller. Deel het verhaal met iemand die je lief is. Je bespaart samen dubbel zoveel CO₂.</p>
+        <a class="btn btn-solid" href="#">toevoegen aan winkelwagen</a>
+      </div>
+      <div class="shop-card">
+        <span class="card-label">beste waarde</span>
+        <h3>abonnement</h3>
+        <div class="price">€22,95</div>
+        <div class="price-sub">30 gram · per maand</div>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:24px">Nooit meer zonder. Elke maand vers lokaal geteelde matcha, automatisch bezorgd aan je deur.</p>
+        <a class="btn" href="#">abonnement starten</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--pale)">
+    <span class="section-label">wij bezorgen bewust</span>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-label">verzending</span>
+        <h3>elektrisch via PostNL</h3>
+        <p>Gratis vanaf €45. Bezorgd via elektrische voertuigen in stedelijke gebieden.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">verpakking</span>
+        <h3>100% biologisch afbreekbaar</h3>
+        <p>Geen plastic. Alle verpakkingen zijn thuis composteerbaar of recyclebaar.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">kwaliteit</span>
+        <h3>ceremoniële kwaliteit</h3>
+        <p>Dezelfde kwaliteit als de beste Japanse matcha, maar geteeld op 30 minuten van Amsterdam.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======= IMPACT ======= -->
+<div id="page-impact" class="page">
+
+  <div class="hero">
+    <span class="hero-label">onze impact</span>
+    <h1>elke bestelling<br>telt.</h1>
+    <div class="hero-rule"></div>
+    <p>Oranda Matcha is opgericht om te laten zien dat lokale productie het verschil kan maken. Dit zijn onze cijfers.</p>
+  </div>
+
+  <section>
+    <span class="section-label">bereken jouw bijdrage</span>
+    <div class="grid-2">
+      <div>
+        <h2>wat bespaar<br>jij per jaar?</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.9">Matcha die normaal uit Japan komt, reist meer dan 9.000 kilometer. Elke bestelling bij Oranda Matcha elimineert die reis volledig.</p>
+        <label style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">zakjes per jaar: <strong id="impact-val" style="color:var(--deep)">4</strong></label>
+        <input type="range" min="1" max="24" value="4" id="impact-slider" oninput="calcImpact(this.value)">
+
+        <div class="calc-box">
+          <div class="calc-big" id="impact-co2">36</div>
+          <div class="calc-unit">gram co₂ bespaard per jaar</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div style="background:#fff;border:0.5px solid var(--border);padding:20px;text-align:center">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--deep)" id="impact-km">9.000</div>
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px">km transport vermeden</div>
+          </div>
+          <div style="background:#fff;border:0.5px solid var(--border);padding:20px;text-align:center">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--deep)" id="impact-trees">1</div>
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px">boom equivalent</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">onze prestaties</div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>co₂ besparing vs. japanse import</span><span style="color:var(--matcha)">83%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:83%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>pesticidenvrij geteeld</span><span style="color:var(--matcha)">100%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:100%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>biologisch afbreekbare verpakking</span><span style="color:var(--matcha)">100%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:100%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>waterbesparing vs. traditioneel</span><span style="color:var(--matcha)">50%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:50%"></div></div>
+        </div>
+        <div class="impact-bar-wrap">
+          <div class="impact-bar-label"><span>medewerkers via banenafspraak</span><span style="color:var(--matcha)">100%</span></div>
+          <div class="impact-bar"><div class="impact-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-dark">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">9.000</div>
+        <span class="stat-label">km transport vermeden per bestelling</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <span class="stat-label">gram plastic in onze verpakking</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50%</div>
+        <span class="stat-label">minder waterverbruik door circulaire kas</span>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:var(--pale)">
+    <span class="section-label">sociale impact</span>
+    <div class="grid-2">
+      <div>
+        <h2>eerlijk werk voor<br>iedereen</h2>
+        <p class="story-body">Oranda Matcha biedt werkplekken aan mensen met een arbeidsbeperking, in samenwerking met UWV. Oogsten, sorteren en verpakken — toegankelijke taken die structuur en trots geven.</p>
+        <p class="story-body">Wij dragen bij aan SDG 8: eerlijk werk en economische groei. Van de 268.000 mensen in de doelgroep banenafspraak had in 2024 slechts de helft een baan. Wij willen daar verandering in brengen.</p>
+      </div>
+      <div>
+        <div class="card" style="border:0.5px solid var(--border)">
+          <span class="card-label">sdg 8</span>
+          <h3>eerlijk werk & economische groei</h3>
+          <p>Begeleide werkplekken voor mensen met een arbeidsbeperking, via samenwerking met UWV en re-integratiebureaus.</p>
+        </div>
+        <div class="card" style="border:0.5px solid var(--border);margin-top:1px">
+          <span class="card-label">sdg 10</span>
+          <h3>ongelijkheid verminderen</h3>
+          <p>Door lokaal te produceren verminderen we de druk op Japanse theeboeren en dragen bij aan eerlijkere handelsverhoudingen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======= WORKSHOPS ======= -->
+<div id="page-workshops" class="page">
+
+  <div class="hero">
+    <span class="hero-label">workshops</span>
+    <h1>leer hoe matcha<br>gemaakt wordt.</h1>
+    <div class="hero-rule"></div>
+    <p>Bezoek onze kas, zie hoe theeplanten groeien en leer zelf matcha bereiden. Van zaad tot kopje, in één middag.</p>
+  </div>
+
+  <section>
+    <span class="section-label">aankomende workshops 2026</span>
+    <div class="workshop-row">
+      <div>
+        <div class="workshop-date">za 12 april 2026 · 10:00–13:00</div>
+        <div class="workshop-name">Van kas tot kopje — introductie</div>
+        <div class="workshop-spots">6 plekken beschikbaar · €45 p.p.</div>
+      </div>
+      <a class="btn btn-solid" href="mailto:info@orandamatcha.nl?subject=Inschrijving workshop 12 april">inschrijven</a>
+    </div>
+    <div class="workshop-row">
+      <div>
+        <div class="workshop-date">za 3 mei 2026 · 10:00–13:00</div>
+        <div class="workshop-name">Matcha & duurzame landbouw</div>
+        <div class="workshop-spots">8 plekken beschikbaar · €45 p.p.</div>
+      </div>
+      <a class="btn" href="mailto:info@orandamatcha.nl?subject=Inschrijving workshop 3 mei">inschrijven</a>
+    </div>
+    <div class="workshop-row">
+      <div>
+        <div class="workshop-date">zo 18 mei 2026 · 14:00–17:00</div>
+        <div class="workshop-name">Matcha bereiden — masterclass</div>
+        <div class="workshop-spots">4 plekken beschikbaar · €65 p.p.</div>
+      </div>
+      <a class="btn" href="mailto:info@orandamatcha.nl?subject=Inschrijving masterclass 18 mei">inschrijven</a>
+    </div>
+    <div class="workshop-row">
+      <div>
+        <div class="workshop-date">za 7 juni 2026 · 10:00–13:00</div>
+        <div class="workshop-name">Van kas tot kopje — introductie</div>
+        <div class="workshop-spots">10 plekken beschikbaar · €45 p.p.</div>
+      </div>
+      <a class="btn" href="mailto:info@orandamatcha.nl?subject=Inschrijving workshop 7 juni">inschrijven</a>
+    </div>
+    <div class="workshop-row">
+      <div>
+        <div class="workshop-date">op aanvraag · min. 8 personen</div>
+        <div class="workshop-name">Groepsworkshop — bedrijven & scholen</div>
+        <div class="workshop-spots">Prijs op aanvraag</div>
+      </div>
+      <a class="btn" href="mailto:info@orandamatcha.nl?subject=Groepsworkshop aanvraag">contact</a>
+    </div>
+  </section>
+
+  <section style="background:var(--pale)">
+    <span class="section-label">wat je leert</span>
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-label">bezoek de kas</span>
+        <h3>de teelt</h3>
+        <p>Bezoek onze ecologische kas en zie hoe theeplanten groeien in Nederland. We laten je alles zien.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">van blad tot poeder</span>
+        <h3>het proces</h3>
+        <p>Van oogsten en drogen tot malen met een authentieke steenmolen. Je ziet én proeft elke stap.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">neem mee naar huis</span>
+        <h3>zelf bereiden</h3>
+        <p>Leer de traditionele bereiding en neem een zakje Oranda Matcha mee naar huis.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Oranda Matcha</span>
+  <span>lokaal geteeld · puur van oorsprong</span>
+  <span>info@orandamatcha.nl</span>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcHome(v) {
+  v = parseInt(v);
+  document.getElementById('home-slider-val').textContent = v;
+  document.getElementById('home-co2').textContent = Math.round(v * 9);
+  document.getElementById('home-km').textContent = (9000 * v).toLocaleString('nl-NL');
+}
+
+function calcImpact(v) {
+  v = parseInt(v);
+  document.getElementById('impact-val').textContent = v;
+  document.getElementById('impact-co2').textContent = Math.round(v * 9);
+  document.getElementById('impact-km').textContent = (9000 * v).toLocaleString('nl-NL');
+  document.getElementById('impact-trees').textContent = Math.max(1, Math.round(v / 4));
+}
+</script>
+
+</body>
+</html>
